@@ -1,0 +1,50 @@
+= Uses beyond software installation
+:toc:
+
+Platonic Protocol started as a way to stop every install button from guessing the machine.
+The same platform descriptor is useful anywhere a tool currently probes the operating system, CPU, libc, package-manager preference, or WSL / container context from scratch.
+
+The v0 descriptor answers the install questions first.
+Richer capability fields (CPU features, GPU / VAAPI / CUDA, container runtimes) are reserved for a later version; the uses below can already share the `0.1` document, and can grow into those fields without changing the idea.
+
+== Coding agents and dev harnesses
+
+Coding agents, dev harnesses, and MCP servers often spend the first part of a session rediscovering where they are: which OS and shell, whether the process is in WSL or a container, which package managers the owner actually wants used, and whether a machine-wide install would prompt for elevation.
+
+They can read one local descriptor instead of running `uname`, scraping `os-release`, and walking `PATH` at the start of every session.
+Owner preference already lives in the descriptor's `packageManagers` list, so an agent that needs to install a toolchain can honor Flatpak-first or `winget`-first without inventing its own config file.
+The descriptor stays on the machine; a remote agent runtime should not upload it unless the person has asked for help that requires it, and then only the fields that help is allowed to see.
+
+This is a natural companion to local agent rules, hive layout tools, and other session setup -- one vocabulary, not one more probe.
+
+== CI and local build or test runners
+
+A CI job or a local test runner has to match a prebuilt toolchain, SDK, or test matrix to the host it landed on.
+Today that matching is a scatter of runner labels, container tags, and ad-hoc `uname` checks.
+
+A descriptor (or a later revision that also reports CPU features, GPU / VAAPI / CUDA availability, libc, and container runtime) lets the runner ask: is this the host I can use this cache or this prebuilt compiler on?
+The same document can be produced inside a job and attached to a build log as a capability snapshot, which makes "failed on the Ubuntu runner" a precise statement instead of a guess about glibc versions.
+
+Local resolution still applies: the runner reads the descriptor on the host and selects the artifact itself.
+There is no need to send a full fingerprint to a central scheduler when a coarse OS / arch / libc triple is enough to dispatch the job.
+
+== Plugin and extension loaders
+
+Native plugins -- an Antora site extension with a native helper, an editor plugin, a desktop host module -- have to match the *process* they will load into, not only the machine they sit on.
+
+That is why the descriptor keeps `arch.native` and `arch.process` as separate values, and why `platonic resolve --prefer-arch process` exists.
+On an Apple silicon Mac under Rosetta 2, or on Windows on ARM running an x86_64 host, a loader that asks for the native slice will download a library the process cannot load.
+
+A plugin manager can resolve a manifest with `--prefer-arch process`, show the plan, and only then fetch the pinned file.
+The same fail-closed hash rules apply: a plugin entry without a SHA-256 pin is refused.
+
+== Bug reports and support diagnostics
+
+Support threads still begin with "please paste `uname -a` and the contents of `/etc/os-release`."
+That request is vague, easy to overshare (hostnames, extra kernel noise), and inconsistent across Windows, macOS, and Linux.
+
+A better attachment is a *redacted, owner-approved* descriptor: the person runs `platonic describe --json`, reviews the document, and includes it in the report only after they are happy with it.
+Nothing is sent automatically.
+Optional later fields that could identify a machine more tightly (exact builds, GPU ids, serials) should stay out of a default diagnostic snapshot, or be stripped by a `--redact` mode in a later version.
+
+The point is a shared, reviewable snapshot -- not a new silent telemetry channel.

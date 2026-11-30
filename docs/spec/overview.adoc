@@ -1,0 +1,73 @@
+= Platonic Protocol vocabulary
+:toc:
+
+This page describes the three documents the protocol uses, and the shared spelling they rely on.
+The JSON Schemas under `schemas/` are the machine-readable source of required fields.
+
+== Why this exists
+
+Install scripts, download pages, coding agents, and CI runners all ask the same questions: which operating system is this, which CPU is this process running as, which libc, which package managers does the owner prefer, and can we install for one user or for the whole machine?
+Each tool currently probes those answers for itself.
+Platonic Protocol answers them once, in one vocabulary, from a local descriptor that does not leave the machine unless a person starts an install.
+
+== Scope spelling
+
+Install scope names match link:https://github.com/dev-centr/install-coordinator[Install Coordinator]:
+
+* `perUser` -- install for the current user only
+* `perMachine` -- install for every user on the machine
+
+Do not emit `user` or `machine` as document keys.
+A scope's *state* is one of `allowed`, `needs-elevation`, or `denied`.
+
+== Architecture names
+
+The descriptor uses a small, boring set of CPU names and maps other ecosystems onto them rather than adding a sixth spelling:
+
+* `x86_64` (from `amd64`, `x64`, `x86_64`)
+* `arm64` (from `aarch64`, `arm64`)
+* `x86` (from `i386`, `i686`, `x86`)
+* `armv7` (from `armv7l`, `armhf`)
+
+`arch.native` is the hardware.
+`arch.process` is this process, which can differ under Rosetta 2, WoW64, or Windows on ARM emulation.
+
+== Platform descriptor (`descriptorVersion` `0.1`)
+
+A descriptor is produced by `platonic describe` and may also be authored as a test fixture.
+
+* `os.family` -- `windows`, `macos`, `linux`, `freebsd`, and other OS families as lowercase identifiers
+* `os.id`, `os.idLike`, `os.version` -- on Linux these come from `os-release` (`ID`, `ID_LIKE`, `VERSION_ID`)
+* `arch.native`, `arch.process`
+* `libc.family` -- `glibc`, `musl`, `ucrt`, `msvcrt`, `libSystem`, or `unknown`; `libc.version` when it can be determined
+* `packageManagers` -- detected managers, each with the scopes it supports, already sorted by owner preference
+* `scopes.perUser` / `scopes.perMachine` -- `allowed`, `needs-elevation`, or `denied`
+* `context.wsl`, `context.container`
+
+The optional preference file only reorders `packageManagers`.
+It does not invent managers that are not installed.
+
+== Resolution manifest (`manifestVersion` `0.1`)
+
+A publisher document lists every supported way to install one package, keyed by a Package URL (`pkg:` purl).
+Purl answers *which package*.
+The manifest answers *which artifact, for this machine, installed how*.
+
+Each entry names a `method` (`winget`, `scoop`, `choco`, `brew`, `flatpak`, `apt`, `dnf`, `pacman`, `apk`, `nix`, `archive`, `binary`, and similar), optional ecosystem `id` or download `url`, the OS / arch / libc it requires, the scopes it supports, and a required `sha256` pin.
+
+The file itself is pinned too: a sibling `<manifest>.sha256` sidecar or a `--pin sha256:<hex>` argument must match the LF-normalized bytes of the manifest.
+A manifest that cannot be verified is refused.
+
+Entry SHA-256 values in `examples/devcentr.manifest.json` are pins of documented placeholder strings for the v0 proof experiment.
+They are not hashes of published installers.
+
+== Install plan (`planVersion` `0.1`)
+
+The output of `platonic resolve`.
+It records the chosen method, the scope that will be used, the verification hash and how the manifest was verified, any compatible alternatives, and an `installCoordinator` object that a later handoff can submit.
+`executed` is always `false` when the object comes from this tool.
+
+== What v0 does not describe
+
+CPU feature flags, GPU / VAAPI / CUDA availability, and container-runtime details are useful for CI and plugin loaders (see link:../broader-use-cases.adoc[Uses beyond software installation]) and are reserved for a later descriptor version.
+Clients should ignore unknown fields and must not fail a `0.1` document for their absence.

@@ -1,0 +1,78 @@
+= HTTP negotiation fallback
+:toc:
+
+Local resolution is the default, and it is the privacy-preserving path.
+A resolver on the machine fetches a publisher's resolution manifest, matches it against the local platform descriptor, and produces a plan.
+The publisher learns only that someone downloaded the manifest -- the same thing they learn when anyone views a download page.
+Nothing about the machine is sent.
+
+Some clients have only a web page.
+This document describes a *narrow*, user-triggered HTTP fallback for that case.
+It is not a general telemetry channel, and it is not a substitute for the local descriptor.
+
+== When this path may be used
+
+* A person has already started an install or download (a click, a confirmed command, or an equivalent explicit gesture).
+* The client cannot, or the person has chosen not to, perform local resolution.
+* The person can see which fields will be sent *before* they are sent, and can cancel.
+
+If any of those is missing, do not send descriptor fields.
+
+== What may be sent
+
+The request may carry only the coarse fields required to pick an artifact:
+
+* `os.family` (for example `windows`, `macos`, `linux`)
+* `arch` -- a single architecture, defaulting to `native`, or `process` when the client is negotiating a plugin that must load into this process
+* `libc.family` when it changes the artifact (in practice, `glibc` vs `musl` on Linux)
+
+Send them as an explicit, documented request header or query after the click, not as a cookie, not as a hidden fingerprint, and not on ordinary page views.
+
+A possible shape (informative, not final):
+
+----
+Platonic-Descriptor: os=linux; arch=x86_64; libc=musl
+----
+
+That is closer to Client Hints than to a classic `User-Agent` string: a short, structured, purpose-limited introduction, sent only when asked for by this protocol and only after a person has started the install.
+
+== What must not be sent
+
+These fields stay on the machine in the HTTP fallback:
+
+* The `packageManagers` list and the owner's preference order
+* `scopes` (whether the person can elevate, or whether a per-machine install is allowed)
+* `context.wsl` and `context.container`
+* Exact OS build strings, patch levels, and libc versions finer than the family needed to choose a file
+* Stable device identifiers, usernames, hostnames, and MAC or hardware serial numbers
+* Any future descriptor fields that describe optional hardware (GPU, CPU feature flags) until a later revision of this document measures their identifiability and opts them in explicitly
+
+The server does not need the owner's habits or permissions to choose a file.
+It can return every artifact and package-manager option that matches the coarse triple, and the *local* side applies preference and scope.
+
+== Response
+
+The response is either:
+
+* the matching slice of a resolution manifest (one or more entries, each still hash-pinned), or
+* a single artifact (or redirect to one) whose hash is advertised by the server and checked by the client before use
+
+The client must still fail closed on a missing or mismatched hash.
+A response that points at an unexpected host is refused, not followed as a "best effort" download.
+
+The response is still a plan, not an action.
+The client shows it and waits.
+
+== Anti-fingerprinting rules
+
+* The descriptor is never ambient: it is not attached to ordinary web requests, not readable by any page that asks, and not broadcast on the network.
+* Disclosure is minimal: when a server needs input, it gets the coarse fields above and nothing else.
+* The set of fields is frozen for this revision. Adding a field requires a new protocol version and a reason why the coarser triple is not enough.
+* Before any optional extra field is considered, measure how identifying it is across real machines and drop it if it narrows the crowd more than it helps pick a file.
+* Servers must not require a richer header as a compatibility gate. A client that sends only the coarse triple must still receive a usable set of options.
+* Clients must not lie about the coarse triple to "look like" a more popular platform. The `User-Agent` history is the warning.
+
+== Relationship to local resolution
+
+If the client can fetch a manifest and resolve it locally, it should do that and send no descriptor fields at all.
+This HTTP path exists so a download *page* has a way to offer the right file without re-implementing `uname` in JavaScript, not so every request can carry a computer's self-description.

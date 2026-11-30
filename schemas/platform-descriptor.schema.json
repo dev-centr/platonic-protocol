@@ -1,0 +1,158 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/dev-centr/platonic-protocol/raw/main/schemas/platform-descriptor.schema.json",
+	"title": "Platonic Protocol platform descriptor",
+	"type": "object",
+	"additionalProperties": true,
+	"required": [
+		"descriptorVersion",
+		"os",
+		"arch",
+		"libc",
+		"packageManagers",
+		"scopes",
+		"context"
+	],
+	"properties": {
+		"descriptorVersion": {
+			"type": "string",
+			"const": "0.1"
+		},
+		"os": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"family",
+				"id",
+				"version"
+			],
+			"properties": {
+				"family": {
+					"type": "string",
+					"description": "Lowercase OS family: windows, macos, linux, freebsd, openbsd, netbsd, dragonfly, and similar.",
+					"minLength": 1
+				},
+				"id": {
+					"type": "string",
+					"minLength": 1
+				},
+				"idLike": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"version": {
+					"type": "string"
+				}
+			}
+		},
+		"arch": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"native",
+				"process"
+			],
+			"properties": {
+				"native": {
+					"type": "string",
+					"description": "Canonical CPU name: x86_64, arm64, x86, armv7, riscv64, ppc64le, s390x, or another lowercase token.",
+					"minLength": 1
+				},
+				"process": {
+					"type": "string",
+					"description": "Canonical CPU name: x86_64, arm64, x86, armv7, riscv64, ppc64le, s390x, or another lowercase token.",
+					"minLength": 1
+				}
+			}
+		},
+		"libc": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"family"
+			],
+			"properties": {
+				"family": {
+					"type": "string",
+					"minLength": 1
+				},
+				"version": {
+					"type": "string"
+				}
+			}
+		},
+		"packageManagers": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": true,
+				"required": [
+					"id",
+					"scopes"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"scopes": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": [
+								"perUser",
+								"perMachine"
+							]
+						},
+						"minItems": 1,
+						"uniqueItems": true
+					}
+				}
+			}
+		},
+		"scopes": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"perUser",
+				"perMachine"
+			],
+			"properties": {
+				"perUser": {
+					"type": "string",
+					"enum": [
+						"allowed",
+						"needs-elevation",
+						"denied"
+					]
+				},
+				"perMachine": {
+					"type": "string",
+					"enum": [
+						"allowed",
+						"needs-elevation",
+						"denied"
+					]
+				}
+			}
+		},
+		"context": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"wsl",
+				"container"
+			],
+			"properties": {
+				"wsl": {
+					"type": "boolean"
+				},
+				"container": {
+					"type": "boolean"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,33 @@
+{
+	"descriptorVersion": "0.1",
+	"os": {
+		"family": "linux",
+		"id": "alpine",
+		"idLike": [],
+		"version": "3.20"
+	},
+	"arch": {
+		"native": "x86_64",
+		"process": "x86_64"
+	},
+	"libc": {
+		"family": "musl",
+		"version": "1.2.5"
+	},
+	"packageManagers": [
+		{
+			"id": "apk",
+			"scopes": [
+				"perMachine"
+			]
+		}
+	],
+	"scopes": {
+		"perUser": "allowed",
+		"perMachine": "needs-elevation"
+	},
+	"context": {
+		"wsl": false,
+		"container": true
+	}
+}

@@ -1,0 +1,52 @@
+command "platonic" {
+    title "Platonic Protocol"
+    summary "Describe this computer once, then resolve an install plan without running it"
+    description "Platonic Protocol is a local platform descriptor and resolver. `platonic describe` probes the machine and prints a structured description (OS, native vs process architecture, libc, package managers in the owner's preference order, install scopes, and WSL or container context). `platonic resolve` matches a publisher resolution manifest against that description and prints a human-readable install plan. The resolver never executes an install."
+    homepage "https://github.com/dev-centr/platonic-protocol"
+    docs "https://github.com/dev-centr/platonic-protocol"
+    issues "https://github.com/dev-centr/platonic-protocol/issues"
+
+    section "start" {
+        summary "The first two commands to try"
+        inline true
+        content "platonic <command> [options]\n\nA platform descriptor is a small JSON document that answers the questions every install script asks today, from one well-tested source. An install plan is the chosen method, scope, and verification hash -- something a person can read before anything runs."
+
+        example "Print this computer's platform descriptor as JSON" "platonic describe --json"
+        example "Resolve the example DevCentr manifest against this computer" "platonic resolve examples/devcentr.manifest.json"
+        example "Resolve against a fixture descriptor instead of the live host" "platonic resolve examples/devcentr.manifest.json --descriptor tests/fixtures/ubuntu.descriptor.json"
+        example "Print the same plan as JSON" "platonic resolve examples/devcentr.manifest.json --json"
+    }
+
+    section "commands" {
+        summary "Subcommands"
+        inline true
+
+        section "describe" {
+            summary "Probe this computer and print a platform descriptor"
+            content "platonic describe [--json] [--config <path>]"
+
+            dominance "high" {
+                option "--json" "Emit the descriptor as JSON (schema: schemas/platform-descriptor.schema.json)"
+                option "--config" "Path to a preference file that orders packageManagers. Default: %LOCALAPPDATA%\\DevCentr\\Platonic\\config.json on Windows, $XDG_CONFIG_HOME/platonic/config.json (or ~/.config/platonic/config.json) elsewhere"
+            }
+        }
+
+        section "resolve" {
+            summary "Match a resolution manifest to a descriptor and print an install plan (never executes)"
+            content "platonic resolve <manifest-path> [--descriptor <path>] [--json] [--prefer-arch native|process] [--pin sha256:<hex>] [--allow-unsigned-dev]"
+
+            dominance "high" {
+                option "--descriptor" "Use a fixture descriptor instead of probing this computer"
+                option "--json" "Emit the install plan as JSON (schema: schemas/install-plan.schema.json)"
+                option "--prefer-arch" "Select against arch.native (default, for a native app) or arch.process (for a plugin that must load into this process)"
+                option "--pin" "Require the manifest file's LF-normalized SHA-256 to equal this hex digest (sha256:<hex> or a bare hex string)"
+                option "--allow-unsigned-dev" "Local testing only: allow a manifest that has no sidecar pin and no --pin. Still warns. Missing entry hashes still fail unless this flag is also used to relax hash presence in a clearly marked dev manifest"
+            }
+        }
+
+        section "version" {
+            summary "Print the tool version"
+            content "platonic version\nplatonic --version"
+        }
+    }
+}

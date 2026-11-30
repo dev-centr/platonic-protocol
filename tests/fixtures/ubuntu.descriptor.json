@@ -1,0 +1,42 @@
+{
+	"descriptorVersion": "0.1",
+	"os": {
+		"family": "linux",
+		"id": "ubuntu",
+		"idLike": [
+			"debian"
+		],
+		"version": "24.04"
+	},
+	"arch": {
+		"native": "x86_64",
+		"process": "x86_64"
+	},
+	"libc": {
+		"family": "glibc",
+		"version": "2.39"
+	},
+	"packageManagers": [
+		{
+			"id": "flatpak",
+			"scopes": [
+				"perUser",
+				"perMachine"
+			]
+		},
+		{
+			"id": "apt",
+			"scopes": [
+				"perMachine"
+			]
+		}
+	],
+	"scopes": {
+		"perUser": "allowed",
+		"perMachine": "needs-elevation"
+	},
+	"context": {
+		"wsl": false,
+		"container": false
+	}
+}

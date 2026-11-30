@@ -1,0 +1,158 @@
+{
+	"manifestVersion": "0.1",
+	"purl": "pkg:github/dev-centr/devcentr",
+	"name": "DevCentr",
+	"version": "0.1.0-example",
+	"description": "Example resolution manifest for the Platonic Protocol v0 proof experiment. Each entry sha256 is the SHA-256 of a documented placeholder string in examples/placeholder-pins.json, not a hash of a published installer.",
+	"publisher": {
+		"name": "DevCentr",
+		"homepage": "https://devcentr.org"
+	},
+	"trustedHosts": [
+		"github.com",
+		"objects.githubusercontent.com"
+	],
+	"entries": [
+		{
+			"method": "winget",
+			"id": "DevCentr.DevCentr",
+			"os": {
+				"family": "windows"
+			},
+			"scopes": [
+				"perUser",
+				"perMachine"
+			],
+			"sha256": "88370fa359a19134a44a4cfc2deaeddefe88190592051b3beebfaf3ada2b585d"
+		},
+		{
+			"method": "scoop",
+			"id": "devcentr",
+			"os": {
+				"family": "windows"
+			},
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "c268fcf2b93e5ab372aa4c8f8833545cb3fca25967346cf7e364740afae12ef6"
+		},
+		{
+			"method": "archive",
+			"url": "https://github.com/dev-centr/devcentr/releases/download/v0.1.0-example/devcentr-windows-x86_64.zip",
+			"os": {
+				"family": "windows"
+			},
+			"arch": "x86_64",
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "ce382a7ea7a2dd969431f956f11d9b6e9c8a1c778ad3d530d188034e12e12cb0"
+		},
+		{
+			"method": "brew",
+			"id": "devcentr",
+			"os": {
+				"family": "macos"
+			},
+			"scopes": [
+				"perUser",
+				"perMachine"
+			],
+			"sha256": "49a673c9c0f7865eea4994344898761203512806a3cddfddfedd9e6fdfbc66db"
+		},
+		{
+			"method": "archive",
+			"url": "https://github.com/dev-centr/devcentr/releases/download/v0.1.0-example/devcentr-macos-arm64.dmg",
+			"os": {
+				"family": "macos"
+			},
+			"arch": "arm64",
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "693f5353f1cd0a74f41cdfab43c0eeefc1035cdd0ad894a3eb714dcb661c851d"
+		},
+		{
+			"method": "archive",
+			"url": "https://github.com/dev-centr/devcentr/releases/download/v0.1.0-example/devcentr-macos-x86_64.dmg",
+			"os": {
+				"family": "macos"
+			},
+			"arch": "x86_64",
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "54727a903668b6c9905b2ecccfc91be1005476b2319bb12b8bc31761a335f6ca"
+		},
+		{
+			"method": "flatpak",
+			"id": "org.devcentr.DevCentr",
+			"os": {
+				"family": "linux"
+			},
+			"scopes": [
+				"perUser",
+				"perMachine"
+			],
+			"sha256": "488c301cadb2db5502fd63b56a67217bb2d87c875b6e83e119df421b357c9bda"
+		},
+		{
+			"method": "apt",
+			"id": "devcentr",
+			"os": {
+				"family": "linux",
+				"id": "ubuntu",
+				"idLike": [
+					"debian"
+				]
+			},
+			"scopes": [
+				"perMachine"
+			],
+			"sha256": "68e14e7425cb4a73fe50a660528321369be05b320e7735b453039767a06f2978"
+		},
+		{
+			"method": "archive",
+			"url": "https://github.com/dev-centr/devcentr/releases/download/v0.1.0-example/devcentr-linux-x86_64-glibc.tar.gz",
+			"os": {
+				"family": "linux",
+				"idLike": [
+					"debian",
+					"ubuntu"
+				]
+			},
+			"arch": "x86_64",
+			"libc": "glibc",
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "8bc3fdaa8e6e4516e8e50e31b984cde6cf80791c8a64a189d35c18f92b1299a8"
+		},
+		{
+			"method": "apk",
+			"id": "devcentr",
+			"os": {
+				"family": "linux",
+				"id": "alpine"
+			},
+			"scopes": [
+				"perMachine"
+			],
+			"sha256": "29af9ba366e890df07e7557ebc311f92f11c32fb43a5891b2a448bc72b81d2c6"
+		},
+		{
+			"method": "archive",
+			"url": "https://github.com/dev-centr/devcentr/releases/download/v0.1.0-example/devcentr-linux-x86_64-musl.tar.gz",
+			"os": {
+				"family": "linux",
+				"id": "alpine"
+			},
+			"arch": "x86_64",
+			"libc": "musl",
+			"scopes": [
+				"perUser"
+			],
+			"sha256": "7f1cf88273abf268ede8bdbfd26d4d7838932798c1cd414dd067753cdda14bfa"
+		}
+	]
+}

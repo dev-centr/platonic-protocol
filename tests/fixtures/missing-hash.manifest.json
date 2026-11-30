@@ -1,0 +1,28 @@
+{
+	"manifestVersion": "0.1",
+	"purl": "pkg:github/dev-centr/devcentr",
+	"name": "DevCentr",
+	"version": "0.1.0-example",
+	"description": "Example resolution manifest for the Platonic Protocol v0 proof experiment. Each entry sha256 is the SHA-256 of a documented placeholder string in examples/placeholder-pins.json, not a hash of a published installer.",
+	"publisher": {
+		"name": "DevCentr",
+		"homepage": "https://devcentr.org"
+	},
+	"trustedHosts": [
+		"github.com",
+		"objects.githubusercontent.com"
+	],
+	"entries": [
+		{
+			"method": "winget",
+			"id": "DevCentr.DevCentr",
+			"os": {
+				"family": "windows"
+			},
+			"scopes": [
+				"perUser",
+				"perMachine"
+			]
+		}
+	]
+}

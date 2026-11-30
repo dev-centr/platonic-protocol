@@ -1,0 +1,157 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/dev-centr/platonic-protocol/raw/main/schemas/install-plan.schema.json",
+	"title": "Platonic Protocol install plan",
+	"type": "object",
+	"additionalProperties": true,
+	"required": [
+		"planVersion",
+		"purl",
+		"name",
+		"version",
+		"chosen",
+		"installCoordinator",
+		"executed"
+	],
+	"properties": {
+		"planVersion": {
+			"type": "string",
+			"const": "0.1"
+		},
+		"purl": {
+			"type": "string",
+			"pattern": "^pkg:"
+		},
+		"name": {
+			"type": "string"
+		},
+		"version": {
+			"type": "string"
+		},
+		"chosen": {
+			"$ref": "#/$defs/method"
+		},
+		"alternatives": {
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/method"
+			}
+		},
+		"installCoordinator": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"displayName",
+				"scope",
+				"termsAccepted",
+				"steps"
+			],
+			"properties": {
+				"displayName": {
+					"type": "string"
+				},
+				"publisher": {
+					"type": "string"
+				},
+				"version": {
+					"type": "string"
+				},
+				"scope": {
+					"type": "string",
+					"enum": [
+						"perUser",
+						"perMachine"
+					]
+				},
+				"termsAccepted": {
+					"type": "boolean",
+					"const": false,
+					"description": "Plans produced by the resolver never pre-accept terms."
+				},
+				"steps": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": true,
+						"required": [
+							"kind"
+						],
+						"properties": {
+							"kind": {
+								"type": "string"
+							},
+							"argv": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"url": {
+								"type": "string"
+							},
+							"sha256": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		},
+		"executed": {
+			"type": "boolean",
+			"const": false
+		}
+	},
+	"$defs": {
+		"method": {
+			"type": "object",
+			"additionalProperties": true,
+			"required": [
+				"method",
+				"scope",
+				"sha256",
+				"source",
+				"verification"
+			],
+			"properties": {
+				"method": {
+					"type": "string"
+				},
+				"id": {
+					"type": "string"
+				},
+				"url": {
+					"type": "string"
+				},
+				"scope": {
+					"type": "string",
+					"enum": [
+						"perUser",
+						"perMachine"
+					]
+				},
+				"sha256": {
+					"type": "string",
+					"pattern": "^[0-9a-fA-F]{64}$"
+				},
+				"source": {
+					"type": "string"
+				},
+				"arch": {
+					"type": "string"
+				},
+				"libc": {
+					"type": "string"
+				},
+				"verification": {
+					"type": "string",
+					"enum": [
+						"pin-verified",
+						"sidecar-verified",
+						"unsigned-dev"
+					]
+				}
+			}
+		}
+	}
+}

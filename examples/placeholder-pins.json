@@ -1,0 +1,46 @@
+{
+	"winget": {
+		"sha256": "88370fa359a19134a44a4cfc2deaeddefe88190592051b3beebfaf3ada2b585d",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:winget:DevCentr.DevCentr:0.1.0-example"
+	},
+	"scoop": {
+		"sha256": "c268fcf2b93e5ab372aa4c8f8833545cb3fca25967346cf7e364740afae12ef6",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:scoop:devcentr:0.1.0-example"
+	},
+	"zip-win-x64": {
+		"sha256": "ce382a7ea7a2dd969431f956f11d9b6e9c8a1c778ad3d530d188034e12e12cb0",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:archive:devcentr-windows-x86_64.zip:0.1.0-example"
+	},
+	"brew": {
+		"sha256": "49a673c9c0f7865eea4994344898761203512806a3cddfddfedd9e6fdfbc66db",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:brew:devcentr:0.1.0-example"
+	},
+	"dmg-arm64": {
+		"sha256": "693f5353f1cd0a74f41cdfab43c0eeefc1035cdd0ad894a3eb714dcb661c851d",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:archive:devcentr-macos-arm64.dmg:0.1.0-example"
+	},
+	"dmg-x64": {
+		"sha256": "54727a903668b6c9905b2ecccfc91be1005476b2319bb12b8bc31761a335f6ca",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:archive:devcentr-macos-x86_64.dmg:0.1.0-example"
+	},
+	"flatpak": {
+		"sha256": "488c301cadb2db5502fd63b56a67217bb2d87c875b6e83e119df421b357c9bda",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:flatpak:org.devcentr.DevCentr:0.1.0-example"
+	},
+	"apt": {
+		"sha256": "68e14e7425cb4a73fe50a660528321369be05b320e7735b453039767a06f2978",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:apt:devcentr:0.1.0-example"
+	},
+	"tar-ubuntu": {
+		"sha256": "8bc3fdaa8e6e4516e8e50e31b984cde6cf80791c8a64a189d35c18f92b1299a8",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:archive:devcentr-linux-x86_64-glibc.tar.gz:0.1.0-example"
+	},
+	"apk": {
+		"sha256": "29af9ba366e890df07e7557ebc311f92f11c32fb43a5891b2a448bc72b81d2c6",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:apk:devcentr:0.1.0-example"
+	},
+	"tar-alpine": {
+		"sha256": "7f1cf88273abf268ede8bdbfd26d4d7838932798c1cd414dd067753cdda14bfa",
+		"string": "example-pin:pkg:github/dev-centr/devcentr:archive:devcentr-linux-x86_64-musl.tar.gz:0.1.0-example"
+	}
+}

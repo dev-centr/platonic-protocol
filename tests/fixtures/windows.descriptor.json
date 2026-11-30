@@ -1,0 +1,46 @@
+{
+	"descriptorVersion": "0.1",
+	"os": {
+		"family": "windows",
+		"id": "windows",
+		"idLike": [],
+		"version": "10.0.26100"
+	},
+	"arch": {
+		"native": "x86_64",
+		"process": "x86_64"
+	},
+	"libc": {
+		"family": "ucrt",
+		"version": "10.0.26100"
+	},
+	"packageManagers": [
+		{
+			"id": "winget",
+			"scopes": [
+				"perUser",
+				"perMachine"
+			]
+		},
+		{
+			"id": "scoop",
+			"scopes": [
+				"perUser"
+			]
+		},
+		{
+			"id": "choco",
+			"scopes": [
+				"perMachine"
+			]
+		}
+	],
+	"scopes": {
+		"perUser": "allowed",
+		"perMachine": "needs-elevation"
+	},
+	"context": {
+		"wsl": false,
+		"container": false
+	}
+}

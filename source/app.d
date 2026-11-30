@@ -1,0 +1,43 @@
+module app;
+
+import std.stdio : stderr, writeln;
+
+import prohelp.config : InterceptConfig;
+import prohelp.intercept : intercept;
+
+import platonic.cli : run;
+import platonic.types : PlatonicException, UsageException;
+
+private immutable string embeddedHelpSdl = import("help.sdl");
+
+int main(string[] args)
+{
+	auto helpCfg = InterceptConfig.fromContent(embeddedHelpSdl, "help.sdl");
+	if (args.length < 2)
+	{
+		intercept([args[0], "?"], helpCfg);
+		return 0;
+	}
+	if (intercept(args, helpCfg))
+		return 0;
+
+	try
+	{
+		return run(args);
+	}
+	catch (UsageException e)
+	{
+		stderr.writeln("platonic: ", e.msg);
+		return 2;
+	}
+	catch (PlatonicException e)
+	{
+		stderr.writeln("platonic: ", e.msg);
+		return 1;
+	}
+	catch (Exception e)
+	{
+		stderr.writeln("platonic: ", e.msg);
+		return 1;
+	}
+}

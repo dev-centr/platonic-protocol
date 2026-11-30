@@ -1,0 +1,15 @@
+= Changelog
+:toclevels: 3
+
+== 2026-11-29
+
+Initial public shape of the Platonic Protocol: a local platform descriptor, a fail-closed resolver, and a plan that is never executed automatically.
+
+=== Initial Platonic Protocol v0
+
+* Add a D library (`platonic`) and a `platonic` CLI with `describe` and `resolve`.
+* Probe OS family and identity, native vs process architecture (including Windows WoW64 / ARM64 emulation and macOS Rosetta 2), libc, owner-ordered package managers, `perUser` / `perMachine` scopes, and WSL or container context.
+* Resolve a hash-pinned publisher manifest against a live or fixture descriptor and print a human-readable or JSON install plan, including an Install Coordinator handoff payload. The resolver never runs the plan.
+* Fail closed when an entry is missing a SHA-256 hash or the manifest has no sidecar / `--pin`, unless `--allow-unsigned-dev` is passed for local testing.
+* Ship JSON Schemas for the platform descriptor, resolution manifest, and install plan, plus a narrow HTTP negotiation fallback specification and a page on uses beyond software installation.
+* Include an example DevCentr resolution manifest and fixture descriptors for Windows, macOS (Apple silicon under Rosetta 2), Ubuntu, and Alpine.

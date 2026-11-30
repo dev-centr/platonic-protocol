@@ -1,0 +1,38 @@
+{
+	"name": "platonic-protocol",
+	"description": "Platonic Protocol -- platform self-description and local install-plan resolution.",
+	"homepage": "https://github.com/dev-centr/platonic-protocol",
+	"authors": ["DevCentr"],
+	"license": "MIT",
+	"copyright": "Copyright (c) 2026 DevCentr",
+	"targetType": "library",
+	"targetName": "platonic",
+	"sourcePaths": ["source"],
+	"importPaths": ["source"],
+	"stringImportPaths": ["."],
+	"dependencies": {
+		"prohelp": "~>0.2.5"
+	},
+	"configurations": [
+		{
+			"name": "application",
+			"targetType": "executable",
+			"targetName": "platonic",
+			"mainSourceFile": "source/app.d"
+		},
+		{
+			"name": "library",
+			"targetType": "library",
+			"excludedSourceFiles": ["source/app.d"]
+		},
+		{
+			"name": "unittest",
+			"targetType": "executable",
+			"targetName": "platonic-tests",
+			"mainSourceFile": "tests/main.d",
+			"excludedSourceFiles": ["source/app.d"],
+			"sourcePaths": ["source", "tests"],
+			"importPaths": ["source", "tests"]
+		}
+	]
+}
