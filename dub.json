@@ -11,7 +11,7 @@
 	"importPaths": ["source"],
 	"stringImportPaths": ["."],
 	"dependencies": {
-		"prohelp": "~>0.7.0"
+		"prohelp": "~>0.8.0"
 	},
 	"configurations": [
 		{
