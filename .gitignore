@@ -6,7 +6,7 @@
 !AGENTS.md
 !dub.json
 !dub.sdl
-!help.sdl
+!help.kdl
 !source/
 !source/**
 !schemas/

@@ -24,7 +24,7 @@ On Windows the binary is `platonic.exe` in the package directory (or `platonic` 
 `platonic resolve` reads a *resolution manifest* (a publisher document that lists every supported way to install a package, each pinned by SHA-256), matches it against the descriptor, and prints an *install plan*.
 The plan names the chosen method, the scope, the verification hash, and a payload shaped for Install Coordinator.
 
-Help lives in `help.sdl` and is shown by `platonic`, `platonic ?`, or `platonic --help`.
+Help lives in `help.kdl` and is shown by `platonic`, `platonic help`, or `platonic --help`.
 
 == Preference file
 
