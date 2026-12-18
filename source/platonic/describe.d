@@ -360,11 +360,13 @@ private string muslVersion()
 	return "";
 }
 
+version (CRuntime_Glibc)
+	private extern (C) const(char)* gnu_get_libc_version() nothrow @nogc;
+
 private string gnuLibcVersion()
 {
 	version (CRuntime_Glibc)
 	{
-		extern (C) const(char)* gnu_get_libc_version();
 		import std.string : fromStringz;
 		auto p = gnu_get_libc_version();
 		if (p !is null)
