@@ -5,6 +5,7 @@ command "platonic" {
     homepage "https://github.com/dev-centr/platonic-protocol"
     docs "https://github.com/dev-centr/platonic-protocol"
     issues "https://github.com/dev-centr/platonic-protocol/issues"
+    background "#12101A"
     topic "start" {
         summary "The first two commands to try"
         inline #true
