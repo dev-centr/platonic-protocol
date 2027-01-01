@@ -11,14 +11,22 @@
 	"importPaths": ["source"],
 	"stringImportPaths": ["."],
 	"dependencies": {
-		"prohelp": "~>0.9.0"
+		"prohelp": "~>0.9.0",
+		"tgc": "~>0.2.0"
 	},
 	"configurations": [
 		{
 			"name": "application",
 			"targetType": "executable",
 			"targetName": "platonic",
-			"mainSourceFile": "source/app.d"
+			"mainSourceFile": "source/app.d",
+			"versions": ["Tgc_default"],
+			"dependencies": {
+				"dui": {
+					"repository": "git+https://github.com/dlang-supplemental/dui.git",
+					"version": "85d22e355e6cb573d0178d89941fbc1efe15c79e"
+				}
+			}
 		},
 		{
 			"name": "library",
